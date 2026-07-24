@@ -1,0 +1,151 @@
+<svg viewBox="0 0 1080 900" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#10201C"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #F5F6F1; }
+    .proc { fill: #FFFFFF; stroke: #10201C; stroke-width: 1.6; }
+    .ext { fill: #E7EAE3; stroke: #5B6660; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    .store { fill: #E3F2EA; stroke: #1F7A54; stroke-width: 1.8; }
+    .decision { fill: #FFEDE9; stroke: #FF4E32; stroke-width: 1.8; }
+    .arrow { stroke: #10201C; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    .arrow-dim { stroke: #5B6660; stroke-width: 1.6; fill: none; marker-end: url(#arrow); stroke-dasharray: 3 3; }
+    .label { font-size: 13px; fill: #10201C; font-weight: 600; text-anchor: middle; }
+    .sub { font-size: 10.5px; fill: #5B6660; font-family: 'Courier New', monospace; text-anchor: middle; }
+    .lane-title { font-size: 15px; font-weight: 800; fill: #10201C; }
+    .edge-label { font-size: 10.5px; fill: #5B6660; text-anchor: middle; }
+    .divider { stroke: #D8DBD1; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1080" height="900"/>
+
+  <text x="40" y="34" font-size="20" font-weight="800" fill="#10201C">Baratrômetro — fluxo de dados</text>
+
+  <!-- ===================== LANE 1: JOB DIÁRIO ===================== -->
+  <text class="lane-title" x="40" y="70">① Job diário — Vercel Cron (1x ao dia)</text>
+
+  <!-- Row 1 -->
+  <rect class="ext" x="40" y="90" width="170" height="60" rx="10"/>
+  <text class="label" x="125" y="115">Vercel Cron</text>
+  <text class="sub" x="125" y="132">0 8 * * *</text>
+
+  <rect class="proc" x="250" y="90" width="170" height="60" rx="10"/>
+  <text class="label" x="335" y="115">API Route</text>
+  <text class="sub" x="335" y="132">/api/cron/daily-deals</text>
+
+  <rect class="proc" x="460" y="90" width="190" height="60" rx="10"/>
+  <text class="label" x="555" y="115">DailyDealTracker</text>
+  <text class="sub" x="555" y="132">.runDailyCheck()</text>
+
+  <rect class="proc" x="690" y="90" width="200" height="60" rx="10"/>
+  <text class="label" x="790" y="115">MarketplaceRegistry</text>
+  <text class="sub" x="790" y="132">.get(watched.source)</text>
+
+  <path class="arrow" d="M210,120 H250"/>
+  <path class="arrow" d="M420,120 H460"/>
+  <path class="arrow" d="M650,120 H690"/>
+
+  <!-- Row 2 -->
+  <rect class="proc" x="690" y="200" width="200" height="60" rx="10"/>
+  <text class="label" x="790" y="225">MercadoLivreAdapter</text>
+  <text class="sub" x="790" y="242">.getItem(itemId)</text>
+
+  <rect class="ext" x="460" y="200" width="190" height="60" rx="10"/>
+  <text class="label" x="555" y="225">Mercado Livre API</text>
+  <text class="sub" x="555" y="242">api.mercadolibre.com</text>
+
+  <path class="arrow" d="M790,150 V200"/>
+  <path class="arrow" d="M690,230 H650"/>
+
+  <!-- Row 3 -->
+  <rect class="store" x="460" y="310" width="190" height="60" rx="10"/>
+  <text class="label" x="555" y="335">SnapshotRepository</text>
+  <text class="sub" x="555" y="352">.save() → Postgres</text>
+
+  <path class="arrow" d="M555,260 V310"/>
+  <text class="edge-label" x="470" y="295">produto normalizado</text>
+
+  <rect class="store" x="250" y="310" width="190" height="60" rx="10"/>
+  <text class="label" x="345" y="335">SnapshotRepository</text>
+  <text class="sub" x="345" y="352">.getHistory(30 dias)</text>
+
+  <path class="arrow" d="M460,340 H440"/>
+
+  <!-- Row 4: decision -->
+  <polygon class="decision" points="345,410 440,455 345,500 250,455"/>
+  <text class="label" x="345" y="450">DealEvaluator</text>
+  <text class="sub" x="345" y="466">.evaluate() — é achado?</text>
+
+  <path class="arrow" d="M345,370 V410"/>
+
+  <rect class="proc" x="520" y="425" width="200" height="60" rx="10"/>
+  <text class="label" x="620" y="450">DealResult[]</text>
+  <text class="sub" x="620" y="467">agrupado por categoria</text>
+
+  <path class="arrow" d="M440,455 H520"/>
+  <text class="edge-label" x="480" y="440">sim</text>
+
+  <rect class="ext" x="180" y="530" width="150" height="46" rx="8"/>
+  <text class="label" x="255" y="558" font-size="12">descarta (não vira post)</text>
+  <path class="arrow-dim" d="M320,490 Q290,510 265,530"/>
+  <text class="edge-label" x="300" y="510">não</text>
+
+  <!-- Divider -->
+  <line class="divider" x1="20" y1="600" x2="1060" y2="600"/>
+  <text class="lane-title" x="40" y="630">② A cada visita — tempo real (usuário no site)</text>
+
+  <!-- ===================== LANE 2: REQUEST-TIME ===================== -->
+  <rect class="ext" x="40" y="650" width="170" height="60" rx="10"/>
+  <text class="label" x="125" y="675">Usuário</text>
+  <text class="sub" x="125" y="692">vindo do Google</text>
+
+  <rect class="proc" x="250" y="650" width="190" height="60" rx="10"/>
+  <text class="label" x="345" y="675">Next.js</text>
+  <text class="sub" x="345" y="692">/achadinhos/[categoria]</text>
+
+  <rect class="proc" x="480" y="650" width="200" height="60" rx="10"/>
+  <text class="label" x="580" y="675">Lê DealResult do dia</text>
+  <text class="sub" x="580" y="692">cache / Postgres</text>
+
+  <rect class="proc" x="720" y="650" width="190" height="60" rx="10"/>
+  <text class="label" x="815" y="675">&lt;ProductDealCard /&gt;</text>
+  <text class="sub" x="815" y="692">componente React</text>
+
+  <path class="arrow" d="M210,680 H250"/>
+  <path class="arrow" d="M440,680 H480"/>
+  <path class="arrow" d="M680,680 H720"/>
+
+  <!-- Connect DealResult (lane 1) down into "Lê DealResult do dia" -->
+  <path class="arrow" d="M620,485 V620 Q620,635 580,650"/>
+  <text class="edge-label" x="650" y="560">grava/serve</text>
+
+  <!-- Row bottom -->
+  <rect class="decision" x="480" y="760" width="200" height="60" rx="10"/>
+  <text class="label" x="580" y="785">CTA "Ver oferta"</text>
+  <text class="sub" x="580" y="802">→ affiliateUrl</text>
+
+  <rect class="ext" x="720" y="760" width="190" height="60" rx="10"/>
+  <text class="label" x="815" y="785">Mercado Livre</text>
+  <text class="sub" x="815" y="802">checkout / venda</text>
+
+  <path class="arrow" d="M815,710 V760"/>
+  <path class="arrow" d="M680,790 H720"/>
+
+  <!-- Legend -->
+  <g transform="translate(40,840)">
+    <rect class="proc" x="0" y="0" width="18" height="18" rx="4"/>
+    <text x="24" y="14" font-size="11" fill="#5B6660">código da aplicação</text>
+
+    <rect class="ext" x="190" y="0" width="18" height="18" rx="4"/>
+    <text x="214" y="14" font-size="11" fill="#5B6660">sistema externo</text>
+
+    <rect class="store" x="360" y="0" width="18" height="18" rx="4"/>
+    <text x="384" y="14" font-size="11" fill="#5B6660">persistência</text>
+
+    <polygon class="decision" points="520,0 538,9 520,18 502,9"/>
+    <text x="546" y="14" font-size="11" fill="#5B6660">decisão</text>
+  </g>
+</svg>

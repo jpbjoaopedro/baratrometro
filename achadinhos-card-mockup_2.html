@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achadinhos de hoje — mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #10201C;
+    --paper: #ECEEE6;
+    --card: #FFFFFF;
+    --line: #D8DBD1;
+    --muted: #5B6660;
+    --accent-deal: #FF4E32;
+    --accent-deal-dark: #D93B22;
+    --accent-save: #1F7A54;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  header.hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .hero-sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .hero-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .hero-meta strong {
+    color: var(--accent-save);
+    font-weight: 500;
+  }
+
+  .pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    flex: 0 0 auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px -12px rgba(16, 32, 28, 0.25);
+  }
+
+  .card-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: linear-gradient(145deg, #F3F4EF, #E4E7DE);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-media svg { width: 40%; opacity: 0.35; }
+
+  .badge-rank {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--accent-deal);
+    color: #fff;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+  .card-body {
+    padding: 16px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .category-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .title {
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .sparkline-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F6F7F3;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+
+  .sparkline-row svg { flex: 0 0 auto; }
+
+  .sparkline-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .sparkline-label b { color: var(--accent-save); font-weight: 500; }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .price-now {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+  }
+
+  .price-was {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-save {
+    font-size: 12px;
+    color: var(--accent-save);
+    font-weight: 600;
+  }
+
+  .blurb {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    border-top: 1px dashed var(--line);
+    padding-top: 10px;
+  }
+
+  .card-footer {
+    padding: 0 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cta {
+    display: block;
+    text-align: center;
+    background: var(--accent-deal);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 11px;
+    border-radius: 9px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+
+  .cta:hover { background: var(--accent-deal-dark); }
+
+  .cta:focus-visible,
+  .pill:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .disclosure {
+    font-size: 10.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .cta, .pill { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <h1 class="hero-title">Achadinhos de hoje</h1>
+        <p class="hero-sub">Preço comparado com o histórico real dos últimos 30 dias — sem desconto inventado.</p>
+      </div>
+      <div class="hero-meta">
+        atualizado às 07:40<br>
+        <strong>18 itens</strong> abaixo do mínimo histórico
+      </div>
+    </header>
+
+    <nav class="pills">
+      <button class="pill active">Todos</button>
+      <button class="pill">Eletrônicos</button>
+      <button class="pill">Casa</button>
+      <button class="pill">Moda</button>
+      <button class="pill">Beleza</button>
+      <button class="pill">Esporte</button>
+    </nav>
+
+    <section class="grid" id="grid"></section>
+  </div>
+
+<script>
+  const produtos = [
+    {
+      rank: "Nº1 · Eletrônicos", categoria: "Eletrônicos",
+      titulo: "Fone Bluetooth Over-ear com Cancelamento de Ruído",
+      precoAtual: 189.90, precoMinHist: 279.90, desconto: 32,
+      spark: [279,265,270,260,255,248,240,232,225,215,205,198,189],
+      blurb: "Menor preço em 30 dias — a média nesse período era R$ 254.",
+    },
+    {
+      rank: "Nº2 · Casa", categoria: "Casa",
+      titulo: "Air Fryer 5L Digital Antiaderente",
+      precoAtual: 249.00, precoMinHist: 329.00, desconto: 24,
+      spark: [329,320,310,300,295,290,280,275,270,265,260,255,249],
+      blurb: "Terceira queda de preço nas últimas duas semanas.",
+    },
+    {
+      rank: "Nº1 · Moda", categoria: "Moda",
+      titulo: "Tênis Casual Confort em Malha",
+      precoAtual: 129.90, precoMinHist: 189.90, desconto: 31,
+      spark: [189,185,180,175,168,160,155,148,142,138,135,132,129],
+      blurb: "Estava estável há semanas — caiu hoje pela primeira vez.",
+    },
+  ];
+
+  const grid = document.getElementById('grid');
+
+  function sparkSVG(values, w=90, h=28) {
+    const min = Math.min(...values), max = Math.max(...values);
+    const range = (max - min) || 1;
+    const step = w / (values.length - 1);
+    const pts = values.map((v, i) => `${(i*step).toFixed(1)},${(h - ((v-min)/range)*h).toFixed(1)}`).join(' ');
+    const lastX = ((values.length-1)*step).toFixed(1);
+    const lastY = (h - ((values[values.length-1]-min)/range)*h).toFixed(1);
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <polyline points="${pts}" fill="none" stroke="#1F7A54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${lastX}" cy="${lastY}" r="3" fill="#FF4E32"/>
+    </svg>`;
+  }
+
+  const fmt = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  grid.innerHTML = produtos.map(p => `
+    <article class="card">
+      <div class="card-media">
+        <span class="badge-rank">${p.rank}</span>
+        <span class="badge-discount">-${p.desconto}%</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h16v13H4z" opacity=".3"/><path d="M8 3h8v3H8z"/></svg>
+      </div>
+      <div class="card-body">
+        <span class="category-tag">${p.categoria}</span>
+        <h3 class="title">${p.titulo}</h3>
+        <div class="sparkline-row">
+          ${sparkSVG(p.spark)}
+          <span class="sparkline-label">mínimo em<br><b>30 dias</b></span>
+        </div>
+        <div class="price-row">
+          <span class="price-now">${fmt(p.precoAtual)}</span>
+          <span class="price-was">${fmt(p.precoMinHist)}</span>
+        </div>
+        <span class="price-save">economize ${fmt(p.precoMinHist - p.precoAtual)}</span>
+        <p class="blurb">${p.blurb}</p>
+      </div>
+      <div class="card-footer">
+        <a href="#" class="cta">Ver oferta no Mercado Livre</a>
+        <span class="disclosure">Contém link de afiliado</span>
+      </div>
+    </article>
+  `).join('');
+</script>
+</body>
+</html>
